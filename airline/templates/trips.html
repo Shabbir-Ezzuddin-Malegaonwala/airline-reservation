@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My trips{% endblock %}
+{% block content %}
+<h1>My trips</h1>
+{% for trip in trips %}
+<article class="card flight">
+  <div><strong>{{ trip.origin }} to {{ trip.destination }}</strong><small>{{ trip.number }}, {{ trip.departs_at|when }}</small></div>
+  <div>{{ trip.people }}<small>{{ trip.total|money }}</small></div>
+  <div><strong>{{ trip.reference }}</strong>
+    <small>{{ "Cancelled by airline" if trip.flight_status == "cancelled" else trip.status|capitalize }}</small></div>
+  {% if trip.status == "confirmed" and trip.departs_at > cancel_limit %}
+  <form method="post" action="{{ url_for('booking.cancel', booking_id=trip.id) }}">{{ form_token() }}<button class="quiet">Cancel</button></form>
+  {% endif %}
+</article>
+{% else %}
+<p>No trips yet. <a href="{{ url_for('booking.search') }}">Find a flight</a></p>
+{% endfor %}
+{% endblock %}

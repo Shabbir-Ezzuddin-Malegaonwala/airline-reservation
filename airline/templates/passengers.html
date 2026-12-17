@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Passengers{% endblock %}
+{% block content %}
+<form class="card narrow" method="post" action="{{ url_for('booking.book', flight_id=flight.id) }}">
+  {{ form_token() }}
+  <h1>Who is flying?</h1>
+  {% for seat in seats %}
+  <input type="hidden" name="seat" value="{{ seat }}">
+  <label>Passenger in seat {{ seat }} <input name="name_{{ seat }}" maxlength="80" required></label>
+  {% endfor %}
+  <p>Total: <strong>{{ (flight.price * seats|length)|money }}</strong></p>
+  <button>Confirm booking</button>
+</form>
+{% endblock %}

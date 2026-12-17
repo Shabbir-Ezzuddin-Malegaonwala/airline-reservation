@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<form class="card narrow" method="post">
+  {{ form_token() }}
+  <h1>Create account</h1>
+  <label>Name <input name="name" autocomplete="name" required></label>
+  <label>Email <input type="email" name="email" autocomplete="email" required></label>
+  <label>Password (8 or more characters)
+    <input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+  <button>Create account</button>
+</form>
+{% endblock %}

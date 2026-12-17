@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Passengers{% endblock %}
+{% block content %}
+<h1>{{ flight.number }}: {{ flight.origin }} to {{ flight.destination }}</h1>
+<p>{{ flight.departs_at|when }}</p>
+<div class="table">
+<table>
+  <tr><th>Seat</th><th>Passenger</th><th>Reference</th><th>Booked by</th></tr>
+  {% for person in passengers %}
+  <tr><td>{{ person.seat }}</td><td>{{ person.passenger }}</td><td>{{ person.reference }}</td><td>{{ person.email }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No passengers yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

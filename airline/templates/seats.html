@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Choose seats{% endblock %}
+{% block content %}
+<h1>{{ flight.origin }} to {{ flight.destination }}</h1>
+<p>{{ flight.number }}, {{ flight.departs_at|when }}. {{ flight.price|money }} per seat. Choose up to {{ max_seats }}.</p>
+<form method="post" action="{{ url_for('booking.passengers', flight_id=flight.id) }}">
+  {{ form_token() }}
+  <div class="cabin">
+    {% for row in range(1, flight.seat_rows + 1) %}
+    <div class="row">
+      {% for letter in letters %}
+      {% set seat = row ~ letter %}
+      {% if loop.index == 4 %}<span class="aisle">{{ row }}</span>{% endif %}
+      <label class="seat">
+        <input type="checkbox" name="seat" value="{{ seat }}" aria-label="Seat {{ seat }}{{ ', taken' if seat in taken }}" {{ "disabled" if seat in taken }}>
+        <span>{{ letter }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="continue"><button>Continue</button></div>
+</form>
+{% endblock %}

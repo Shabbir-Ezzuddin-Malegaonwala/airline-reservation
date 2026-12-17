@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Where to next?</h1>
+<form class="card fields">
+  {% for field, label in (("origin", "From"), ("destination", "To")) %}
+  <label>{{ label }}
+    <select name="{{ field }}">
+      <option value="">Anywhere</option>
+      {% for city in cities %}<option {{ "selected" if chosen[field] == city }}>{{ city }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <label>Date <input type="date" name="date" min="{{ today }}" value="{{ chosen.date }}"></label>
+  <button>Search</button>
+</form>
+{% for flight in flights %}
+<article class="card flight">
+  <div><strong>{{ flight.origin }} to {{ flight.destination }}</strong><small>{{ flight.number }}</small></div>
+  <div>{{ flight.departs_at|when }}<small>Lands {{ flight.arrives_at|when }}</small></div>
+  <div><strong>{{ flight.price|money }}</strong><small>{{ flight.seats_left }} seats left</small></div>
+  {% if flight.seats_left %}
+  <a class="button" href="{{ url_for('booking.seats', flight_id=flight.id) }}">Choose seats</a>
+  {% else %}<span>Full</span>{% endif %}
+</article>
+{% else %}
+<p>No flights match. Try another date or city.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Manage flights</h1>
+<form class="card fields" method="post" action="{{ url_for('admin.add_flight') }}">
+  {{ form_token() }}
+  <label>Number <input name="number" required></label>
+  <label>From <input name="origin" required></label>
+  <label>To <input name="destination" required></label>
+  <label>Departs <input type="datetime-local" name="departs_at" required></label>
+  <label>Arrives <input type="datetime-local" name="arrives_at" required></label>
+  <label>Price (AED) <input type="number" name="price" min="1" required></label>
+  <label>Rows <input type="number" name="seat_rows" min="1" max="60" value="20" required></label>
+  <button>Add flight</button>
+</form>
+<div class="table">
+<table>
+  <tr><th>Flight</th><th>Route</th><th>Departs</th><th>Sold</th><th>Income</th><th>Status</th></tr>
+  {% for flight in flights %}
+  <tr>
+    <td><a href="{{ url_for('admin.passengers', flight_id=flight.id) }}">{{ flight.number }}</a></td>
+    <td>{{ flight.origin }} to {{ flight.destination }}</td>
+    <td>{{ flight.departs_at|when }}</td>
+    <td>{{ flight.sold }} / {{ flight.seat_rows * seats_per_row }}</td>
+    <td>{{ flight.income|money }}</td>
+    <td>
+      {% if flight.status == "scheduled" %}
+      <form method="post" action="{{ url_for('admin.cancel_flight', flight_id=flight.id) }}">{{ form_token() }}<button class="quiet">Cancel</button></form>
+      {% else %}Cancelled{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

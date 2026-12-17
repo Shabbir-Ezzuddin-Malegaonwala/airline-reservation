@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Flights{% endblock %} | SkyBook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('booking.search') }}">SkyBook</a>
+  <nav>
+    {% if g.user %}
+    <a href="{{ url_for('booking.trips') }}">My trips</a>
+    {% if g.user.is_admin %}<a href="{{ url_for('admin.flights') }}">Admin</a>{% endif %}
+    <form method="post" action="{{ url_for('auth.logout') }}">{{ form_token() }}<button class="link">Sign out</button></form>
+    {% else %}
+    <a href="{{ url_for('auth.login') }}">Sign in</a>
+    <a href="{{ url_for('auth.register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>&copy; 2026 Shabbir Ezzuddin Malegaonwala. Demo project: no real flights or payments.</footer>
+</body>
+</html>
